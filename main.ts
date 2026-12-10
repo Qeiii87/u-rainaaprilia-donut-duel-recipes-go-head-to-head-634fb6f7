@@ -1,23 +1,18 @@
-// Donut Duel entry: writes the recipe text to /output/entry.txt.
-// The grader runs `node /bot/main.ts` with cwd `/`, so the output
-// directory comes from MAKEFUN_OUTPUT_DIR, defaulting to /output.
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
-const RECIPE = `Brown-Butter Glazed Brioche Donuts (12)
+// Churro Donuts with Dulce de Leche Glaze — makes 12.
+// Deterministic: writes the same recipe text on every run.
+const recipe = `Churro Donuts with Dulce de Leche Glaze — makes 12.
 
-Dough: 500 g bread flour, 60 g caster sugar, 7 g instant yeast, 8 g fine salt, 2 large eggs (100 g), 240 ml whole milk warmed to 40°C, 60 g unsalted butter, softened, 1 tsp vanilla extract.
+Dough: 500g bread flour, 7g instant yeast, 60g caster sugar, 8g fine salt, 2 large eggs (100g), 200ml whole milk, 60g unsalted butter, softened, 1 tsp vanilla extract. Glaze: 120g dulce de leche, 2 tbsp milk. Coating: 100g caster sugar, 2 tsp ground cinnamon.
 
-1. Whisk flour, sugar, yeast and salt in a large bowl. Beat in the eggs, warm milk and vanilla, then knead in the butter until smooth, about 8 minutes.
-2. Cover and prove in a warm spot for 60 minutes, until doubled.
-3. Roll the dough 1.5 cm thick on a floured surface. Cut 12 rings with an 8 cm cutter and a 2.5 cm hole cutter, then rest on floured trays for 30 minutes, until puffy.
-4. Fry in oil at 175°C, 3 at a time, 60–75 seconds a side, until deep golden. Drain on a rack for 5 minutes.
+1. Warm the milk to 40°C. Mix flour, yeast, sugar and salt. Add eggs, milk and vanilla; knead 8 min until smooth. Knead in the butter, 5 min more, until elastic.
+2. Cover and rise 60 min in a warm spot at about 24°C until doubled in size. If the kitchen is cold, give it 15 min more.
+3. Roll the dough 1.5cm thick. Cut 12 rings with an 8cm cutter and 3cm hole. Rest 30 min until puffy.
+4. Heat 1 litre neutral oil to 175°C in a deep pan. Fry 3 at a time, 90 seconds per side, until deep golden and cooked through. Drain on paper towels.
+5. Toss warm donuts in cinnamon sugar. Warm the dulce de leche with milk for 30 seconds and drizzle over each donut. Serve warm.`;
 
-Glaze: melt 30 g butter until nutty and brown, about 2 minutes. Whisk with 150 g icing sugar, 2 tbsp milk, ½ tsp vanilla and a pinch of salt until glossy.
-Dip each warm donut, let the glaze set for 10 minutes. Crisp outside, pillowy inside, with a warm toffee shine.`;
-
-const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
+const outDir = process.env.MAKEFUN_OUTPUT_DIR || "/output";
 mkdirSync(outDir, { recursive: true });
-const outPath = join(outDir, "entry.txt");
-writeFileSync(outPath, RECIPE, "utf8");
-console.log(`Wrote ${RECIPE.length} characters to ${outPath}`);
+writeFileSync(join(outDir, "entry.txt"), recipe, "utf8");
